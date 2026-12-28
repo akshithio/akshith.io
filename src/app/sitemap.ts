@@ -1,3 +1,4 @@
+import { papers } from "@/components/pages/research/papers";
 import { getNotes } from "@/notes";
 import { MetadataRoute } from "next";
 
@@ -13,7 +14,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${baseURL}/notes`,
+      url: `${baseURL}/writing`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}/research`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    },
+    ...papers.map((paper) => ({
+      url: `${baseURL}/research/${paper.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${baseURL}/products`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}/teams`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}/archive`,
       lastModified: new Date(),
       changeFrequency: "yearly" as const,
       priority: 0.8,

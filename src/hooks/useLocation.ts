@@ -13,6 +13,10 @@ export const useLocation = () => {
 
       try {
         const res = await fetch("/api/location");
+        if (!res.ok) {
+          console.error(`Location request failed with status ${res.status}`);
+          return;
+        }
         const responseData: ApiResponse = await res.json();
 
         if (responseData.data && responseData.data.length > 0) {

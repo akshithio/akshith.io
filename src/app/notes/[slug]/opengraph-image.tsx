@@ -11,8 +11,8 @@ import { ImageResponse } from "next/og";
  * unfurls identically and says nothing about where the link goes. This carries
  * the title, which is the only thing somebody deciding whether to click needs.
  *
- * The furniture is the site's: white, the eyes, and the name set in Passenger
- * Serif, the same face and weight as a note's own heading. Nothing else is on
+ * The furniture is the site's: white, the eyes, and the name set in Linux
+ * Libertine, the same face and weight as a note's own heading. Nothing else is on
  * it. A description here would only repeat the <meta> one, which the unfurl
  * already prints underneath.
  */
@@ -68,7 +68,7 @@ export default async function Image({
           backgroundColor: "#fff",
           color: "#111",
           padding: "68px 72px",
-          fontFamily: "Passenger Serif",
+          fontFamily: "Linux Libertine",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -113,8 +113,8 @@ export default async function Image({
       ...size,
       fonts: [
         {
-          name: "Passenger Serif",
-          data: font("PassengerSerif-Regular.otf"),
+          name: "Linux Libertine",
+          data: font("LinLibertine_R.otf"),
           style: "normal",
           weight: 400,
         },

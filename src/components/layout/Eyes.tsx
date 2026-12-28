@@ -18,10 +18,14 @@ const rightEyeOpening =
 
 const PUPIL_REST = "translate(0 0)";
 
-export default function Eyes() {
+export default function Eyes({
+  className = "h-[27px] w-auto",
+}: {
+  className?: string;
+}) {
   return (
     <svg
-      className="h-[27px] w-auto"
+      className={className}
       aria-hidden="true"
       viewBox="0 0 32 35"
       fill="none"

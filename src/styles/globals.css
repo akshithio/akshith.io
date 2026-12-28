@@ -1,20 +1,28 @@
 @import "tailwindcss";
 
-/* Passenger Serif, already sitting in public/fonts, for note titles and
-   sub-headings. Regular only: headings are not bolded. */
+/* Linux Libertine, the serif on the CV, for the name and every heading.
+   Helvetica carries the writing. */
 @font-face {
-  font-family: "Passenger Serif";
-  src: url("/fonts/PassengerSerif-Regular.otf") format("opentype");
+  font-family: "Linux Libertine";
+  src: url("/fonts/LinLibertine_R.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Passenger Serif";
-  src: url("/fonts/PassengerSerifItalic.otf") format("opentype");
+  font-family: "Linux Libertine";
+  src: url("/fonts/LinLibertine_RI.otf") format("opentype");
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("/fonts/LinLibertine_RB.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -22,11 +30,21 @@
   --breakpoint-narrow: 810px;
 
   --font-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Myriad Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: "Passenger Serif", ui-serif, Georgia, serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Linux Libertine", ui-serif, Georgia, serif;
   --color-link: #0864c7;
   --color-ink: #333;
   --color-faded: #aaa;
+  --color-muted: #808080;
+  --color-hairline: #c8c8c8;
+  --color-highlight: #c8f7c5;
+  --color-code: #f0efec;
+}
+
+/* How strongly the home page art shows: full on white, softer on dark
+   where its colors already stand out. */
+:root {
+  --art-opacity: 1;
 }
 
 @layer base {
@@ -44,7 +62,7 @@
    own figures. */
 @layer components {
   .note {
-    color: #000;
+    color: var(--color-black);
     font-family: var(--font-sans);
     font-size: 12.6px;
     line-height: 17.82px;
@@ -57,7 +75,7 @@
     font-weight: 400;
     line-height: 1.15;
     letter-spacing: -0.015em;
-    color: #000;
+    color: var(--color-black);
   }
 
   /* Anything in a note that scrolls sideways (code boxes, the PAM rule,
@@ -65,7 +83,7 @@
      thin light-grey thumb, no track, so it stays out of the way. */
   .note .overflow-x-auto {
     scrollbar-width: thin;
-    scrollbar-color: #c8c8c8 transparent;
+    scrollbar-color: var(--color-hairline) transparent;
   }
   .note .overflow-x-auto::-webkit-scrollbar {
     height: 3px;
@@ -74,13 +92,13 @@
     background: transparent;
   }
   .note .overflow-x-auto::-webkit-scrollbar-thumb {
-    background: #c8c8c8;
+    background: var(--color-hairline);
   }
 
   .note-date {
     margin: 6px 0 0;
     font-size: 9px;
-    color: #000;
+    color: var(--color-black);
   }
 
   /* The header sets the gap to the first block; a paragraph's own top margin
@@ -89,12 +107,18 @@
     margin-top: 0;
   }
 
-  .note > p {
+  /* A highlighted run of prose. It is a plain wrapper, so every rule for the
+     note's direct children also names it. */
+  .note > .note-hl {
+    background: var(--color-highlight);
+  }
+
+  :is(.note, .note-hl) > p {
     margin: 1em 0 0;
     text-wrap: pretty;
   }
 
-  .note > h4 {
+  :is(.note, .note-hl) > h4 {
     /* The gap above and below a sub-heading is set in pixels so both are
        equal; the same em value would resolve against two font sizes. */
     margin: 26px 0 0;
@@ -103,64 +127,64 @@
     font-weight: 400;
     line-height: 1.25;
     letter-spacing: -0.01em;
-    color: #000;
+    color: var(--color-black);
   }
 
-  .note > p a,
-  .note > ul a {
-    color: #000;
+  :is(.note, .note-hl) > p a,
+  :is(.note, .note-hl) > ul a {
+    color: var(--color-black);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .note :not(pre) > code {
     padding: 1px 4px;
-    background: #f0efec;
+    background: var(--color-code);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.86em;
-    color: #000;
+    color: var(--color-black);
   }
 
-  .note > ul,
-  .note > ol {
+  :is(.note, .note-hl) > ul,
+  :is(.note, .note-hl) > ol {
     margin: 1em 0 0;
     padding-left: 2.4em;
   }
 
-  .note > ul {
+  :is(.note, .note-hl) > ul {
     list-style: disc;
   }
 
-  .note > ol {
+  :is(.note, .note-hl) > ol {
     list-style: decimal;
   }
 
-  .note > h4 + * {
+  :is(.note, .note-hl) > h4 + * {
     margin-top: 26px;
   }
 
   /* A paragraph's line height puts about 5px of space above its first line
      of letters, which made the gap under a sub-heading look wider than the
      gap over it. Taking that off here makes the two visible gaps match. */
-  .note > h4 + p {
+  :is(.note, .note-hl) > h4 + p {
     margin-top: 21px;
   }
 
-  .note > ul > li,
-  .note > ol > li {
+  :is(.note, .note-hl) > ul > li,
+  :is(.note, .note-hl) > ol > li {
     margin: 0.5em 0 0;
   }
 
   .note hr {
     border: 0;
-    border-top: 1px solid #000;
+    border-top: 1px solid var(--color-black);
     margin: 2.2em 0;
   }
 
   .note blockquote {
     margin: 1.2em 0;
     padding-left: 12px;
-    border-left: 2px solid #000;
+    border-left: 2px solid var(--color-black);
   }
 
   .note table {
@@ -171,7 +195,7 @@
 
   .note th,
   .note td {
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid var(--color-black);
     padding: 4px 14px 4px 0;
     text-align: left;
     vertical-align: top;
@@ -180,4 +204,238 @@
   .note th {
     font-weight: bold;
   }
+}
+
+/* The archive page's spider drifts up and down on its thread. */
+@keyframes cobweb-dangle {
+  0%,
+  100% {
+    transform: translateY(-36px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+.cobweb-spider {
+  animation: cobweb-dangle 9s ease-in-out infinite;
+}
+
+/* Archive cards and product tiles wiggle on their tilt when hovered (the
+   archive cards sit a little crooked; tiles sit straight). */
+.wiggle-card {
+  transform: rotate(var(--tilt, 0deg));
+}
+.wiggle-card:hover {
+  animation: archive-wiggle 420ms ease-in-out;
+}
+@keyframes archive-wiggle {
+  0%,
+  100% {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  20% {
+    transform: rotate(calc(var(--tilt, 0deg) - 1.6deg));
+  }
+  45% {
+    transform: rotate(calc(var(--tilt, 0deg) + 1.3deg));
+  }
+  70% {
+    transform: rotate(calc(var(--tilt, 0deg) - 0.7deg));
+  }
+  85% {
+    transform: rotate(calc(var(--tilt, 0deg) + 0.3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cobweb-spider,
+  .wiggle-card:hover {
+    animation: none;
+  }
+}
+
+/* The site is light until the theme button is pressed, which sets data-theme
+   on the root. Black and white swap through
+   their theme colors, so every text-black, bg-white and border-black flips
+   with them; the greys and the few fixed hairline and card colors are
+   remapped below. The art pieces dim their text shield with the page's own
+   color, so they follow too. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-black: #ececec;
+  --color-white: #131313;
+  --color-ink: #c4c4c4;
+  --color-muted: #8a8a8a;
+  --color-faded: #5a5a5a;
+  --color-link: #7aaefc;
+  --color-hairline: #3a3a3a;
+  --color-highlight: #24452a;
+  --color-code: #232323;
+  --art-opacity: 0.55;
+}
+:root[data-theme="dark"] .border-\[\#e6e6e6\],
+:root[data-theme="dark"] .border-\[\#e3e3e3\],
+:root[data-theme="dark"] .border-\[\#dcdcdc\] {
+  border-color: #2c2c2c;
+}
+:root[data-theme="dark"] .border-\[\#c4c4c4\] {
+  border-color: #4a4a4a;
+}
+:root[data-theme="dark"] .hover\:border-\[\#b9b9b9\]:hover {
+  border-color: #5a5a5a;
+}
+:root[data-theme="dark"] .border-\[\#9a9a9a\] {
+  border-color: #6a6a6a;
+}
+:root[data-theme="dark"] .decoration-\[\#c8c8c8\] {
+  text-decoration-color: #4a4a4a;
+}
+:root[data-theme="dark"] .hover\:decoration-current:hover {
+  text-decoration-color: currentColor;
+}
+:root[data-theme="dark"] /* The archive's index cards and the cite dialog's code box. */
+  .bg-\[\#fbfaf6\] {
+  background-color: #1b1a17;
+}
+:root[data-theme="dark"] .border-\[\#cfc8bb\] {
+  border-color: #4a4438;
+}
+:root[data-theme="dark"] .decoration-\[\#c8c0b2\] {
+  text-decoration-color: #5a5346;
+}
+:root[data-theme="dark"] .text-\[\#555\] {
+  color: #b4b0a8;
+}
+:root[data-theme="dark"] .bg-\[\#f6f6f4\] {
+  background-color: #1f1f1f;
+}
+:root[data-theme="dark"] .text-\[\#333\] {
+  color: #d0d0d0;
+}
+:root[data-theme="dark"] /* The cobweb and its spider. */
+  .text-\[\#c9c4bb\] {
+  color: #4d4940;
+}
+:root[data-theme="dark"] .text-\[\#a39b8c\] {
+  color: #7d7567;
+}
+
+/* Paper pages follow Distill's article grid: a centered page with a text
+   column, a kicker column to its left and a gutter to its right for margin
+   notes. Children sit in the text column unless they say otherwise. */
+.distill {
+  --d-rule: color-mix(in srgb, var(--color-black) 10%, transparent);
+  display: grid;
+  grid-template-columns:
+    [screen-start] 18px [page-start kicker-start text-start gutter-start middle-start]
+    repeat(8, minmax(0, 1fr))
+    [text-end page-end gutter-end kicker-end middle-end] 18px [screen-end];
+  column-gap: 8px;
+}
+:is(.distill, .distill > .d-flow) > * {
+  grid-column: text;
+}
+:is(.distill, .distill > .d-flow) > .l-page {
+  grid-column: page;
+}
+:is(.distill, .distill > .d-flow) > .l-middle {
+  grid-column: middle;
+}
+:is(.distill, .distill > .d-flow) > .l-gutter {
+  grid-column: gutter;
+}
+:is(.distill, .distill > .d-flow) > .l-kicker {
+  grid-column: kicker;
+}
+:is(.distill, .distill > .d-flow) > .l-screen {
+  grid-column: screen;
+}
+@media (min-width: 768px) {
+  .distill {
+    grid-template-columns:
+      [screen-start] 1fr [page-start kicker-start middle-start text-start]
+      45px 45px 45px 45px 45px 45px 45px 45px [kicker-end text-end gutter-start]
+      45px [middle-end] 45px [page-end gutter-end] 1fr [screen-end];
+    column-gap: 16px;
+  }
+}
+@media (min-width: 1000px) {
+  .distill {
+    grid-template-columns:
+      [screen-start] 1fr [page-start kicker-start] 50px [middle-start] 50px
+      [text-start kicker-end] 50px 50px 50px 50px 50px 50px 50px 50px
+      [text-end gutter-start] 50px [middle-end] 50px [page-end gutter-end] 1fr
+      [screen-end];
+    column-gap: 16px;
+  }
+}
+@media (min-width: 1180px) {
+  .distill {
+    grid-template-columns:
+      [screen-start] 1fr [page-start kicker-start] 55px [middle-start] 55px
+      [text-start kicker-end] 55px 55px 55px 55px 55px 55px 55px 55px
+      [text-end gutter-start] 55px [middle-end] 55px [page-end gutter-end] 1fr
+      [screen-end];
+    column-gap: 24px;
+  }
+}
+/* Beside the text, a note adds no height to its row, so a long note never
+   pushes the next paragraph down. */
+@media (min-width: 768px) {
+  :is(.distill, .distill > .d-flow) > .l-gutter {
+    height: 0;
+    margin-bottom: 0;
+  }
+}
+/* On a paper page the site name and the footer stay in the page's left
+   corners, like every other page, outside the centered article. */
+.paper-page > h1,
+.paper-page > footer {
+  padding-left: 18px;
+}
+@media (min-width: 810px) {
+  .paper-page > h1,
+  .paper-page > footer {
+    padding-left: 25.2px;
+  }
+}
+:is(.distill, .distill > .d-flow) > .l-label {
+  grid-column: text;
+}
+@media (min-width: 1000px) {
+  :is(.distill, .distill > .d-flow) > .l-label {
+    grid-column: page-start / text-start;
+  }
+}
+
+/* Colors for the ARVA figures, the same as the paper's animated figures:
+   green trains the probe, red is held out, one color per model. */
+:root {
+  --arva-source: #6e8e6a;
+  --arva-target: #b26a5e;
+  --arva-accent: #c9873f;
+  --arva-land: #eef1f4;
+  --arva-land-edge: #c5ccd4;
+  --arva-grid: #e6e6e6;
+  --arva-presto: #35566e;
+  --arva-olmoearth: #d89a54;
+  --arva-galileo: #6e8e6a;
+  --arva-tessera: #b26a5e;
+  --arva-agrifm: #4c8c8c;
+  --arva-raw: #8c959f;
+}
+:root[data-theme="dark"] {
+  --arva-source: #86a882;
+  --arva-target: #d4846f;
+  --arva-accent: #e2a65f;
+  --arva-land: #1d1d1d;
+  --arva-land-edge: #3d444d;
+  --arva-grid: #2c2c2c;
+  --arva-presto: #8fb3d1;
+  --arva-olmoearth: #e2a65f;
+  --arva-galileo: #8fb08a;
+  --arva-tessera: #d4846f;
+  --arva-agrifm: #6fb3b3;
+  --arva-raw: #8b949e;
 }
